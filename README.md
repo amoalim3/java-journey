@@ -28,15 +28,33 @@ Use [config.example.js](/C:/Users/Administrator/Documents/New%20project/config.e
 ## Run The App
 
 1. Open a terminal in this folder.
-2. Start the backend:
+2. Install dependencies once:
+
+```powershell
+npm install
+```
+
+3. Create a local configuration file if needed:
+
+```powershell
+copy config.example.js config.js
+```
+
+4. Start the backend:
 
 ```powershell
 npm start
 ```
 
-3. Open:
+5. Open the app:
 
 [http://localhost:3000/index.html](http://localhost:3000/index.html)
+
+## Notes for reviewers
+
+- This repo is a full-stack app with frontend and backend together.
+- The backend is served from `server.js`, and persistent state is stored in `data/app.db`.
+- `config.js` is ignored so local credentials or settings stay private.
 
 ## Verification
 
