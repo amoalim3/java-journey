@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Practice</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel lesson-header-panel" data-mobile-section="Start">
+        <div class="lesson-header-layout">
+          <div>
+            <p class="eyebrow">Practice Studio</p>
+            <h2 id="lesson-title" class="page-subtitle"></h2>
+            <p id="lesson-description" class="lesson-description"></p>
+          </div>
+          <div class="lesson-header-actions">
+            <a id="lesson-link" class="ghost-button nav-link" href="lessons.html">Review Lesson</a>
+            <button id="mark-complete" class="primary-button">Mark Topic Complete</button>
+          </div>
+        </div>
+        <div class="daily-steps practice-flow">
+          <div class="daily-step"><span class="step-number">1</span><span>Answer 5 quick questions</span></div>
+          <div class="daily-step"><span class="step-number">2</span><span>Predict the output and match code</span></div>
+          <div class="daily-step"><span class="step-number">3</span><span>Fix the bug and finish the coding challenge</span></div>
+        </div>
+      </section>
+
+      <section class="panel summary-panel" data-mobile-section="Flow">
+        <div class="summary-grid two-col">
+          <article class="summary-card">
+            <p class="metric-label">Practice Structure</p>
+            <p class="metric-value">Warm up, apply, build</p>
+            <p class="metric-copy">This page moves from fast recall into hands-on coding so the topic sticks.</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Next After Practice</p>
+            <p class="metric-value">Mini project</p>
+            <p class="metric-copy">Use the project page to turn this topic into a small build task.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="practice-sequence">
+        <article id="step-quiz" class="panel quiz-panel step-panel" data-step="1" data-mobile-section="Quiz">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h3>Quick Checks</h3>
+            </div>
+            <span id="quiz-status" class="badge neutral">0 / 5</span>
+          </div>
+          <div id="quiz-list" class="quiz-list"></div>
+          <div class="editor-actions">
+            <button id="check-quiz" class="primary-button">Submit Answers</button>
+            <button id="show-quiz-answers" class="ghost-button">Show Answers</button>
+            <button id="reset-quiz" class="ghost-button">Try Again</button>
+          </div>
+        </article>
+
+        <article id="step-output" class="panel output-panel-card step-panel" data-step="2" data-mobile-section="Output">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h3>What Prints?</h3>
+            </div>
+            <span id="output-badge" class="badge neutral">Waiting</span>
+          </div>
+          <div class="step-lock-note hidden">Finish Step 1 first. Submit your quick checks to unlock this step.</div>
+          <pre class="code-sample small-sample"><code id="output-code"></code></pre>
+          <label for="output-answer" class="mini-label">Your predicted output</label>
+          <textarea id="output-answer" class="small-editor" spellcheck="false"></textarea>
+          <div class="editor-actions">
+            <button id="submit-output" class="primary-button">Submit Answer</button>
+            <button id="check-output-answer" class="ghost-button">Check Answer</button>
+            <button id="reset-output" class="ghost-button">Try Again</button>
+          </div>
+          <div id="output-inline-feedback" class="immediate-feedback neutral" aria-live="polite">
+            Submit your answer to see whether it is correct.
+          </div>
+          <p id="output-message" class="support-text"></p>
+        </article>
+        <article id="step-match" class="panel match-panel step-panel" data-step="3" data-mobile-section="Match">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Step 3</p>
+              <h3>Concept Pairing</h3>
+            </div>
+            <button id="reset-match" class="text-button">Reset</button>
+          </div>
+          <div class="step-lock-note hidden">Submit Step 2 to unlock concept pairing.</div>
+          <div class="match-layout">
+            <div>
+              <p class="mini-label">Concepts</p>
+              <div id="match-terms" class="match-column"></div>
+            </div>
+            <div>
+              <p class="mini-label">Code Snippets</p>
+              <div id="match-snippets" class="match-column"></div>
+            </div>
+          </div>
+          <div class="match-status">
+            <span id="match-badge" class="badge neutral">Ready</span>
+            <p id="match-message" class="support-text"></p>
+          </div>
+        </article>
+
+        <article id="step-bug" class="panel bug-panel step-panel" data-step="4" data-mobile-section="Debug">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Step 4</p>
+              <h3>Broken Snippet</h3>
+            </div>
+            <span id="bug-badge" class="badge neutral">Unfixed</span>
+          </div>
+          <div class="step-lock-note hidden">Complete Step 3 to unlock the debugging task.</div>
+          <p id="bug-prompt" class="support-text"></p>
+          <pre class="code-sample small-sample"><code id="buggy-code"></code></pre>
+          <label for="bug-fix" class="mini-label">What is the fix?</label>
+          <textarea id="bug-fix" class="small-editor" spellcheck="false"></textarea>
+          <div class="editor-actions">
+            <button id="submit-bug-fix" class="primary-button">Submit Fix</button>
+            <button id="check-bug-answer" class="ghost-button">Check Answer</button>
+            <button id="reset-bug-fix" class="ghost-button">Try Again</button>
+          </div>
+          <div id="bug-inline-feedback" class="immediate-feedback neutral" aria-live="polite">
+            Submit your fix to see whether it is correct.
+          </div>
+          <p id="bug-message" class="support-text"></p>
+          <div class="error-box">
+            <p class="mini-label">Error Explanation</p>
+            <p id="error-explanation" class="support-text"></p>
+            <p id="bug-answer-reveal" class="support-text hidden"></p>
+          </div>
+        </article>
+      </section>
+
+      <article id="step-challenge" class="panel challenge-panel" data-step="5" data-mobile-section="Code">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tiny Coding Challenge</p>
+            <h3 id="challenge-title"></h3>
+          </div>
+          <a id="project-link" class="ghost-button nav-link" href="projects.html">View Project</a>
+        </div>
+        <div class="step-lock-note hidden">Submit Step 4 to unlock the coding challenge.</div>
+        <p id="challenge-prompt" class="support-text"></p>
+        <div class="challenge-layout">
+          <section class="challenge-brief">
+            <div class="subpanel">
+              <p class="eyebrow">Task</p>
+              <p id="task-description" class="support-text"></p>
+            </div>
+            <div class="subpanel">
+              <p class="eyebrow">Hint</p>
+              <p id="task-hint" class="support-text"></p>
+            </div>
+            <div class="subpanel">
+              <p class="eyebrow">What Gets Checked</p>
+              <ul id="check-list" class="concept-list"></ul>
+            </div>
+          </section>
+          <section class="editor-area">
+            <label for="code-editor" class="editor-label">Edit the Java code</label>
+            <textarea id="code-editor" spellcheck="false"></textarea>
+            <div class="editor-actions">
+              <button id="run-java" class="ghost-button">Run Java</button>
+              <button id="run-check" class="primary-button">Check My Code</button>
+              <button id="show-solution" class="ghost-button">Show Solution</button>
+              <button id="reset-code" class="ghost-button">Try Again</button>
+            </div>
+            <div id="challenge-inline-feedback" class="immediate-feedback neutral" aria-live="polite">
+              Run the checker to see what still needs fixing.
+            </div>
+            <section class="runtime-panel">
+              <div class="runtime-bar">
+                <span>Java Console</span>
+                <span id="runtime-badge" class="badge neutral">Ready</span>
+              </div>
+              <pre id="runtime-output" class="runtime-output">Run your Java code to see real compile or console output here.</pre>
+            </section>
+            <section class="runner-note">
+              <div class="runner-note-head">
+                <p class="mini-label">Runner Insight</p>
+                <span id="runtime-detail-tag" class="badge neutral">Ready</span>
+              </div>
+              <p id="runtime-guidance" class="support-text runtime-guidance">Run your code to surface compile errors, runtime crashes, and output guidance in a more helpful way.</p>
+            </section>
+            <section class="feedback-panel">
+              <div class="section-head">
+                <h3>Feedback</h3>
+                <span id="feedback-badge" class="badge neutral">Waiting</span>
+              </div>
+              <p id="feedback-message" class="support-text"></p>
+              <ul id="feedback-list" class="feedback-list"></ul>
+            </section>
+          </section>
+        </div>
+      </article>
+
+      <section class="panel summary-panel" data-mobile-section="Summary">
+        <div class="panel-heading">
+          <h2>Session Summary</h2>
+          <p>See what is sticking and what needs one more pass.</p>
+        </div>
+        <div class="summary-grid three-col">
+          <article class="summary-card">
+            <p class="metric-label">Strongest Area</p>
+            <p id="session-strength" class="metric-value">Start the practice steps</p>
+            <p id="session-strength-copy" class="metric-copy">We will update this as the student works through the topic.</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Needs Review</p>
+            <p id="session-review" class="metric-value">Nothing flagged yet</p>
+            <p id="session-review-copy" class="metric-copy">Mistakes and missed checks will be summarized here.</p>
+          </article>
+          <article class="summary-card coach-card">
+            <p class="metric-label">Adaptive Coach</p>
+            <p id="coach-focus" class="metric-value">We are building signal</p>
+            <p id="coach-copy" class="metric-copy">As the student answers questions, this card will point to the next highest-value move.</p>
+            <div id="coach-chip-row" class="coach-chip-row">
+              <span class="coach-chip">Live mastery 0%</span>
+            </div>
+            <p id="coach-action" class="support-text coach-action">Submit the first step to start getting personalized guidance.</p>
+          </article>
+        </div>
+        <div id="session-next-step" class="immediate-feedback neutral">Follow the practice steps in order. Each section unlocks after you submit the one before it.</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="lessons.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="practice-page.js?v=12"></script>
+</body>
+</html>

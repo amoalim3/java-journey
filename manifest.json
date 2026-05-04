@@ -1,0 +1,23 @@
+{
+  "name": "Java Journey",
+  "short_name": "Java Journey",
+  "description": "An interactive Java learning app with lessons, practice, projects, and progress tracking.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#edf2f8",
+  "theme_color": "#1e63ff",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

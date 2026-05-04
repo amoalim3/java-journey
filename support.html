@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Support</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav id="legal-nav" class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div id="legal-account" class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel lesson-article-panel">
+        <div class="panel-heading">
+          <h2>Getting Help</h2>
+          <p>Use this page as the support entry point for release builds of the app.</p>
+        </div>
+        <div class="lesson-article">
+          <section class="article-section">
+            <h4>Common Issues</h4>
+            <p>If Google sign-in is not working, first confirm that the correct localhost or deployment origin has been added to your Google OAuth client configuration.</p>
+          </section>
+          <section class="article-section">
+            <h4>Progress Questions</h4>
+            <p>If a student believes progress is missing, sign in again and confirm the same email account was used. Progress is stored per account.</p>
+          </section>
+          <section class="article-section">
+            <h4>Release Support Contact</h4>
+            <p>Before distribution, replace this placeholder with a real support address such as <code>support@yourdomain.com</code>.</p>
+          </section>
+          <section class="article-section article-section-muted">
+            <h4>Developer Note</h4>
+            <p>This page is intentionally lightweight for now so the app has a real support surface before packaging or deployment.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="lessons.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="legal-page.js?v=1"></script>
+</body>
+</html>

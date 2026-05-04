@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Profile</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel profile-hero-panel" data-mobile-section="Profile">
+        <div class="profile-identity">
+          <div id="profile-avatar" class="profile-avatar">S</div>
+          <div class="profile-copy">
+            <p class="eyebrow">Student Profile</p>
+            <h2 id="profile-name">Student</h2>
+            <p id="profile-email" class="lesson-description">student@example.com</p>
+            <p id="profile-provider" class="support-text">Signed in with Email</p>
+          </div>
+        </div>
+        <div class="profile-hero-actions">
+          <a id="profile-continue-link" class="primary-button nav-link" href="lessons.html">Continue Learning</a>
+          <a id="profile-progress-link" class="ghost-button nav-link" href="progress.html">View Progress</a>
+          <button id="profile-sign-out" type="button" class="ghost-button profile-signout-button" data-sign-out>Sign Out</button>
+        </div>
+      </section>
+
+      <section class="summary-grid three-col" data-mobile-section="Stats">
+        <article class="panel summary-card">
+          <p class="metric-label">Topics Completed</p>
+          <p id="profile-completed" class="metric-value">0 of 9</p>
+          <p class="metric-copy">Move one topic at a time until the full path is complete.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Current Streak</p>
+          <p id="profile-streak" class="metric-value">0 days</p>
+          <p class="metric-copy">Keep a study rhythm going with one short session each day.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Best Final Assessment</p>
+          <p id="profile-assessment-score" class="metric-value">Not attempted</p>
+          <p id="profile-assessment-copy" class="metric-copy">Complete every topic to unlock the final mixed assessment.</p>
+        </article>
+      </section>
+
+      <section class="summary-grid two-col" data-mobile-section="Progress">
+        <article class="panel summary-card">
+          <p class="metric-label">Current Topic</p>
+          <p id="profile-current-topic" class="metric-value">Variables</p>
+          <p id="profile-current-topic-copy" class="metric-copy">This is where the app will take you back next.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Next Unlock</p>
+          <p id="profile-next-topic" class="metric-value">Keep going</p>
+          <p id="profile-next-topic-copy" class="metric-copy">Finish your current topic to open the next stage.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Strongest Topic</p>
+          <p id="profile-strongest-topic" class="metric-value">Not enough data</p>
+          <p id="profile-strongest-copy" class="metric-copy">Practice strength appears here after completed sessions.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Needs Review</p>
+          <p id="profile-review-topic" class="metric-value">Nothing flagged</p>
+          <p id="profile-review-topic-copy" class="metric-copy">The weakest practiced topic will show up here for easy revision planning.</p>
+        </article>
+      </section>
+
+      <section class="panel summary-panel profile-coach-panel" data-mobile-section="Coach">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Learning Coach</p>
+            <h2>Your best next study move</h2>
+          </div>
+          <a id="profile-coach-link" class="primary-button nav-link" href="practice.html">Open Practice</a>
+        </div>
+        <div class="summary-grid two-col">
+          <article class="summary-card">
+            <p class="metric-label">Focus Now</p>
+            <p id="profile-coach-title" class="metric-value">Build signal</p>
+            <p id="profile-coach-copy" class="metric-copy">As you use the app more, this card will become more personalized.</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Recommended Action</p>
+            <p id="profile-coach-action" class="metric-value">Start the next lesson</p>
+            <p id="profile-coach-action-copy" class="metric-copy">The app will point you to the lesson, practice task, or review move with the highest payoff.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel summary-panel" data-mobile-section="Account">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Account Details</p>
+            <h2>How this profile is being used</h2>
+          </div>
+          <span id="profile-status-chip" class="section-chip">Active learner</span>
+        </div>
+        <div class="summary-grid two-col">
+          <article class="summary-card">
+            <p class="metric-label">Sign-In Method</p>
+            <p id="profile-method" class="metric-value">Email</p>
+            <p class="metric-copy">Your sign-in method determines how you return to this saved profile.</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Saved State</p>
+            <p id="profile-saved-state" class="metric-value">Progress stored</p>
+            <p class="metric-copy">Lesson completion, streaks, and assessment scores are saved to your account.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel summary-panel" data-mobile-section="Feedback">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Support The App</p>
+            <h2>Enjoying the learning flow?</h2>
+          </div>
+          <a id="profile-review-link" class="ghost-button nav-link" href="support.html">Share feedback</a>
+        </div>
+        <p class="support-text">If Java Journey has been useful, a short review or note of feedback helps us improve the app and helps more learners find it.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="lessons.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="profile-page.js?v=8"></script>
+</body>
+</html>

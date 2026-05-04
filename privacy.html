@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Privacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Privacy</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav id="legal-nav" class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div id="legal-account" class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel lesson-article-panel">
+        <div class="panel-heading">
+          <h2>How Data Is Used</h2>
+          <p>This project stores only the information needed to sign users in and save learning progress.</p>
+        </div>
+        <div class="lesson-article">
+          <section class="article-section">
+            <h4>Account Data</h4>
+            <p>Java Journey stores a user's name, email address, sign-in provider, and optional Google profile image so the learning dashboard can feel personal and persistent.</p>
+          </section>
+          <section class="article-section">
+            <h4>Learning Progress</h4>
+            <p>The app stores completed topics, streak information, and the active lesson so students can return to where they left off.</p>
+          </section>
+          <section class="article-section">
+            <h4>Sessions</h4>
+            <p>Signed-in sessions are stored in an HTTP-only cookie so the browser can stay logged in without exposing the session token to client-side scripts.</p>
+          </section>
+          <section class="article-section article-section-muted">
+            <h4>Support</h4>
+            <p>If you need changes to stored data or help with access, use the support page included with the app.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="lessons.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="legal-page.js?v=1"></script>
+</body>
+</html>

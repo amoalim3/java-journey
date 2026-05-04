@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Progress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Progress</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel summary-panel" data-mobile-section="Stats">
+        <div class="summary-grid three-col">
+          <article class="summary-card">
+            <p class="metric-label">Overall Progress</p>
+            <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+            <p class="metric-value"><span id="progress-value">0%</span> complete</p>
+            <p id="progress-copy" class="metric-copy"></p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Unlocked Topics</p>
+            <p class="metric-value"><span id="unlocked-count">1</span></p>
+            <p class="metric-copy">Complete each topic to unlock the next one.</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Streak</p>
+            <p class="metric-value"><span id="streak-value">0</span> days</p>
+            <p class="metric-copy">Study a little every day to keep momentum.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="summary-grid two-col" data-mobile-section="Roadmap">
+        <article class="panel summary-card">
+          <p class="metric-label">Current Path</p>
+          <p id="path-topic" class="metric-value">Variables</p>
+          <p id="path-copy" class="metric-copy">This is the topic the app will take the student back into next.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Next Unlock</p>
+          <p id="next-unlock" class="metric-value">Keep going</p>
+          <p id="next-unlock-copy" class="metric-copy">Complete the current topic to open the next stage in the roadmap.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Average Mastery</p>
+          <p id="mastery-average" class="metric-value">0%</p>
+          <p id="mastery-average-copy" class="metric-copy">Practice a topic to build a mastery score.</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="metric-label">Needs Review</p>
+          <p id="mastery-review-topic" class="metric-value">Nothing flagged</p>
+          <p id="mastery-review-copy" class="metric-copy">Weakest topic signals will appear here once the student practices.</p>
+        </article>
+      </section>
+
+      <section class="panel project-panel" data-mobile-section="Topics">
+        <div class="panel-heading">
+          <h2>Topic Map</h2>
+          <p>Track what is complete, what is open, and what comes next.</p>
+        </div>
+        <div id="progress-topic-list" class="progress-topic-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="lessons.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="progress-page.js?v=12"></script>
+</body>
+</html>

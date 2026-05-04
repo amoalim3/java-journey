@@ -1,0 +1,17 @@
+{
+  "name": "java-journey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Java learning app with a lightweight Node backend.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check common.js && node --check signin.js && node --check dashboard.js && node --check lessons-page.js && node --check practice-page.js && node --check projects-page.js && node --check progress-page.js && node --check profile-page.js && node --check lib/db.js && node --check lib/store.js",
+    "smoke": "node scripts/smoke.js",
+    "validate:config": "node scripts/validate-config.js",
+    "mobile:doctor": "node scripts/mobile-doctor.js",
+    "verify:release": "npm run check && npm run smoke && npm run validate:config && npm run mobile:doctor"
+  },
+  "dependencies": {
+    "sqlite3": "^6.0.1"
+  }
+}

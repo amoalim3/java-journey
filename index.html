@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Sign In</title>
+  <meta name="theme-color" content="#1e63ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Java Journey">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <p class="eyebrow">Java Journey</p>
+      <h1>Learn Java with a guided daily study flow.</h1>
+      <p class="hero-text">
+        Sign in, return to your current topic, and move through lessons, practice, and projects in one steady path.
+      </p>
+      <div class="auth-study-strip">
+        <div class="auth-study-step">
+          <span class="step-number">1</span>
+          <span>Learn the concept</span>
+        </div>
+        <div class="auth-study-step">
+          <span class="step-number">2</span>
+          <span>Practice with code</span>
+        </div>
+        <div class="auth-study-step">
+          <span class="step-number">3</span>
+          <span>Build a mini project</span>
+        </div>
+      </div>
+      <div class="auth-feature-grid">
+        <article class="auth-feature">
+          <p class="mini-label">Learn</p>
+          <h3>Real lesson pages</h3>
+          <p class="support-text">Each topic teaches the concept before asking students to apply it.</p>
+        </article>
+        <article class="auth-feature">
+          <p class="mini-label">Practice</p>
+          <h3>Guided drills</h3>
+          <p class="support-text">Quizzes, output prediction, bug fixing, and tiny coding challenges.</p>
+        </article>
+      </div>
+      <div class="auth-points">
+        <div class="auth-point">10-minute lessons</div>
+        <div class="auth-point">Google sign-in</div>
+        <div class="auth-point">Progress, streaks, and unlocks</div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <p class="eyebrow">Student Access</p>
+      <h2>Welcome back</h2>
+      <p class="support-text">Sign in with Google or continue with email to access your study dashboard.</p>
+      <div class="auth-inline-points">
+        <span>Saved progress</span>
+        <span>Topic unlocks</span>
+        <span>Daily streaks</span>
+      </div>
+
+      <div class="google-signin-block">
+        <div id="google-signin-button" class="google-button-shell"></div>
+        <p id="google-signin-help" class="support-text">Google sign-in will appear here when your client ID is configured.</p>
+      </div>
+
+      <div class="auth-divider"><span>Or continue with email</span></div>
+
+      <form id="sign-in-form" class="auth-form">
+        <label class="field-label" for="name">Name</label>
+        <input id="name" name="name" class="field-input" placeholder="Aisha Khan" required>
+
+        <label class="field-label" for="email">Email</label>
+        <input id="email" name="email" type="email" class="field-input" placeholder="student@uni.edu" required>
+
+        <label class="field-label" for="password">Password</label>
+        <input id="password" name="password" type="password" class="field-input" placeholder="Enter password" required>
+
+        <button type="submit" class="primary-button wide-button">Sign In</button>
+      </form>
+
+      <p id="sign-in-message" class="support-text">You will be taken to your dashboard after signing in.</p>
+      <div class="legal-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js?v=16"></script>
+  <script src="lessons.js?v=16"></script>
+  <script src="common.js?v=18"></script>
+  <script src="signin.js?v=16"></script>
+</body>
+</html>

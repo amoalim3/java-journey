@@ -1,0 +1,69 @@
+{
+  "users": [
+    {
+      "id": "cc8c88bb-e91b-4239-8cf6-4e8662783af8",
+      "email": "amoalim3@gmail.com",
+      "name": "Abdinasir Moalim",
+      "picture": "https://lh3.googleusercontent.com/a/ACg8ocK_iueKBjkTsf5n9YLGlNUezE8vg3Uzs9fdVTA9adHXRIvLhP4v=s96-c",
+      "provider": "google",
+      "createdAt": "2026-04-14T02:19:29.307Z",
+      "lastLoginAt": "2026-04-14T02:19:29.307Z"
+    },
+    {
+      "id": "5c63d493-52b3-4d42-bda2-20c3a5961344",
+      "name": "Progress Tester",
+      "email": "progress.tester@example.com",
+      "picture": "",
+      "provider": "email",
+      "createdAt": "2026-04-14T02:22:34.231Z",
+      "lastLoginAt": "2026-04-14T02:22:34.231Z"
+    },
+    {
+      "id": "18817214-583c-444f-94cb-1d33ed27b65c",
+      "name": "DAL Tester",
+      "email": "dal.tester@example.com",
+      "picture": "",
+      "provider": "email",
+      "createdAt": "2026-04-14T02:28:32.518Z",
+      "lastLoginAt": "2026-04-14T02:28:32.518Z"
+    }
+  ],
+  "states": {
+    "cc8c88bb-e91b-4239-8cf6-4e8662783af8": {
+      "completedLessons": [
+        "variables"
+      ],
+      "streak": 0,
+      "lastStudyDate": "",
+      "activeLessonId": "if-statements"
+    },
+    "5c63d493-52b3-4d42-bda2-20c3a5961344": {
+      "completedLessons": [
+        "variables"
+      ],
+      "streak": 0,
+      "lastStudyDate": "",
+      "activeLessonId": "variables"
+    },
+    "18817214-583c-444f-94cb-1d33ed27b65c": {
+      "completedLessons": [],
+      "streak": 0,
+      "lastStudyDate": "",
+      "activeLessonId": "variables"
+    }
+  },
+  "sessions": {
+    "1e0595a75153c2b9fd4ec13d48aa062025a0e0be16d0461364e70af46bc71012": {
+      "userId": "cc8c88bb-e91b-4239-8cf6-4e8662783af8",
+      "expiresAt": 1776737969307
+    },
+    "6a901566c4c6e5be468feac22de09460d238a257ab047ef001aa09d91d71e41c": {
+      "userId": "5c63d493-52b3-4d42-bda2-20c3a5961344",
+      "expiresAt": 1776738154231
+    },
+    "b39b106fb8740d3cf12b92f3c2e6a697f73b74d572b67324b383915a6c3af0b2": {
+      "userId": "18817214-583c-444f-94cb-1d33ed27b65c",
+      "expiresAt": 1776738512519
+    }
+  }
+}

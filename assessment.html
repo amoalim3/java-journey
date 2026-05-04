@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Final Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Final Assessment</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-nav-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+        <section id="assessment-locked" class="panel lesson-header-panel hidden" data-mobile-section="Locked">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Locked</p>
+            <h2>Finish every lesson first</h2>
+          </div>
+          <span class="section-chip alt-chip">Locked</span>
+        </div>
+        <p class="lesson-summary">This final assessment unlocks only after all lessons have been completed.</p>
+        <div class="summary-grid two-col">
+          <article class="summary-card">
+            <p class="metric-label">Requirement</p>
+            <p id="assessment-lock-copy" class="metric-value">Complete all lessons</p>
+            <p class="metric-copy">Finish every lesson in the learning path to open the final assessment.</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">What Unlocks</p>
+            <p class="metric-value">30 mixed questions</p>
+            <p class="metric-copy">Multiple choice, fill-in-code, and matching questions across the whole Java path.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="assessment-open" class="hidden">
+        <section class="panel lesson-header-panel" data-mobile-section="Intro">
+          <div class="lesson-header-layout">
+            <div>
+              <p class="eyebrow">Capstone Check</p>
+              <h2 id="assessment-title">Assessment</h2>
+              <p id="assessment-description" class="lesson-description"></p>
+            </div>
+            <div class="lesson-header-actions">
+              <span id="assessment-score-chip" class="section-chip">Best 0%</span>
+              <button id="submit-assessment" class="primary-button">Submit Assessment</button>
+            </div>
+          </div>
+          <div class="summary-grid three-col">
+            <article class="summary-card">
+              <p class="metric-label">Total Questions</p>
+              <p class="metric-value">30</p>
+              <p class="metric-copy">10 multiple choice, 10 fill-in-code, and 10 match questions.</p>
+            </article>
+            <article class="summary-card">
+              <p class="metric-label">Pass Target</p>
+              <p id="passing-score" class="metric-value">70%</p>
+              <p class="metric-copy">Aim for a strong overall score before moving beyond the core path.</p>
+            </article>
+            <article class="summary-card">
+              <p class="metric-label">Progress</p>
+              <p id="assessment-progress" class="metric-value">0 / 30</p>
+              <p class="metric-copy">Answer all questions before submitting for a full score.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="practice-sequence">
+          <article class="panel quiz-panel step-panel" data-mobile-section="Choice">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Section 1</p>
+                <h3>Multiple Choice</h3>
+              </div>
+              <span id="mcq-badge" class="badge neutral">10 questions</span>
+            </div>
+            <div id="assessment-mcq-list" class="quiz-list"></div>
+          </article>
+
+          <article class="panel bug-panel step-panel" data-mobile-section="Fill">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Section 2</p>
+                <h3>Fill In The Code</h3>
+              </div>
+              <span id="fill-badge" class="badge neutral">10 prompts</span>
+            </div>
+            <div id="assessment-fill-list" class="quiz-list"></div>
+          </article>
+
+          <article class="panel match-panel step-panel" data-mobile-section="Match">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Section 3</p>
+                <h3>Match The Idea</h3>
+              </div>
+              <span id="match-assessment-badge" class="badge neutral">10 matches</span>
+            </div>
+            <div id="assessment-match-list" class="quiz-list"></div>
+          </article>
+        </section>
+
+        <section class="panel summary-panel" data-mobile-section="Results">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h3>Final Assessment Summary</h3>
+            </div>
+            <span id="assessment-result-badge" class="badge neutral">Waiting</span>
+          </div>
+          <p id="assessment-result-message" class="support-text">Submit when all 30 questions are answered.</p>
+          <ul id="assessment-feedback-list" class="feedback-list"></ul>
+          <div id="assessment-diagnostics" class="summary-grid three-col hidden">
+            <article class="summary-card">
+              <p class="metric-label">Multiple Choice</p>
+              <p id="assessment-mcq-score" class="metric-value">0 / 10</p>
+              <p id="assessment-mcq-copy" class="metric-copy">Knowledge recall shows up here after submission.</p>
+            </article>
+            <article class="summary-card">
+              <p class="metric-label">Fill In Code</p>
+              <p id="assessment-fill-score" class="metric-value">0 / 10</p>
+              <p id="assessment-fill-copy" class="metric-copy">Syntax fluency shows up here after submission.</p>
+            </article>
+            <article class="summary-card">
+              <p class="metric-label">Match The Idea</p>
+              <p id="assessment-match-score" class="metric-value">0 / 10</p>
+              <p id="assessment-match-copy" class="metric-copy">Pattern recognition shows up here after submission.</p>
+            </article>
+          </div>
+          <div id="assessment-coach-note" class="assessment-coach-note hidden"></div>
+        </section>
+
+        <section id="assessment-review-panel" class="panel summary-panel hidden">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Share Feedback</p>
+              <h3>If this helped, a short review goes a long way</h3>
+            </div>
+            <a id="assessment-review-link" class="ghost-button nav-link" href="support.html">Share feedback</a>
+          </div>
+          <p class="support-text">If Java Journey helped you study with more confidence, we'd really value a quick review or note of feedback.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="lessons.js?v=8"></script>
+  <script src="assessment-data.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="assessment-page.js?v=11"></script>
+</body>
+</html>

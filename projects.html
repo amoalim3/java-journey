@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Projects</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <aside class="sidebar">
+        <section class="panel sidebar-panel">
+          <div class="panel-heading">
+            <h2>Topic Projects</h2>
+            <p>Each topic has one beginner-friendly build idea.</p>
+          </div>
+          <div id="lesson-list" class="lesson-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <article class="panel project-panel" data-mobile-section="Project">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Beginner Project</p>
+              <h2 id="project-title"></h2>
+            </div>
+            <a id="practice-link" class="primary-button nav-link" href="practice.html">Practice This Topic</a>
+          </div>
+          <p id="project-description" class="support-text"></p>
+          <ul id="project-steps" class="concept-list"></ul>
+        </article>
+
+        <section class="panel project-workspace-panel" data-mobile-section="Workspace">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Project Workspace</p>
+              <h2>Write and test your Java project</h2>
+              <p class="support-text project-workspace-intro">Use the starter, build your own version, and read the terminal feedback as you refine the project.</p>
+            </div>
+            <span class="section-chip">Draft saves on this device</span>
+          </div>
+
+          <div class="summary-grid two-col project-studio-strip">
+            <article class="summary-card">
+              <p class="metric-label">Studio Mode</p>
+              <p id="project-studio-status" class="metric-value">Guided build</p>
+              <p id="project-studio-copy" class="metric-copy">Start from the scaffold, pass the checks one by one, and only reveal the solution when you are blocked.</p>
+            </article>
+            <article class="summary-card">
+              <p class="metric-label">Project Coach</p>
+              <p id="project-coach-title" class="metric-value">Build in tiny passes</p>
+              <p id="project-coach-copy" class="metric-copy">This area updates with the best next move after each project check.</p>
+            </article>
+          </div>
+
+          <div class="project-workspace-grid">
+            <div class="project-editor-column">
+              <div class="project-editor-surface">
+                <div class="project-surface-head">
+                  <div>
+                    <p class="mini-label">Editor</p>
+                    <label class="editor-label" for="project-code-editor">Java code</label>
+                  </div>
+                  <span class="section-chip alt-chip">Guided draft</span>
+                </div>
+                <textarea id="project-code-editor" class="project-code-editor" spellcheck="false"></textarea>
+                <div class="editor-actions project-editor-actions">
+                  <button id="load-project-starter" type="button" class="ghost-button">Load Starter</button>
+                  <button id="run-project-check" type="button" class="primary-button">Run Check</button>
+                  <button id="show-project-solution" type="button" class="ghost-button">Show Solution</button>
+                  <button id="reset-project-draft" type="button" class="ghost-button">Reset Draft</button>
+                </div>
+                <p class="support-text project-editor-note">This workspace is for building the topic project step by step. Use the guided check to see which project requirements still need attention.</p>
+              </div>
+            </div>
+
+            <div class="project-terminal-column">
+              <div class="project-terminal-surface">
+                <div class="project-surface-head">
+                  <div>
+                    <p class="mini-label">Feedback</p>
+                    <p class="project-terminal-title">Project Terminal</p>
+                  </div>
+                  <span id="project-terminal-status" class="badge neutral">Ready</span>
+                </div>
+                <div class="project-terminal-shell">
+                  <div class="project-terminal-bar">
+                    <span>Guided output</span>
+                  </div>
+                  <pre id="project-terminal-output" class="project-terminal-output"></pre>
+                </div>
+                <p class="support-text project-terminal-note">The terminal shows project-specific guidance so students know what to fix next without leaving the page.</p>
+                <div id="project-check-summary" class="feedback-panel hidden"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel summary-panel" data-mobile-section="Context">
+          <div class="summary-grid two-col">
+            <article class="summary-card">
+              <p class="metric-label">Lesson Context</p>
+              <p id="lesson-title" class="metric-value"></p>
+              <p id="lesson-description" class="metric-copy"></p>
+            </article>
+            <article class="summary-card">
+              <p class="metric-label">Suggested Flow</p>
+              <p class="metric-copy">Read the lesson first, complete the practice page, then build the mini project from memory.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="lessons.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="projects-page.js?v=17"></script>
+</body>
+</html>

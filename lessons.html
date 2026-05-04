@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Java Journey Lessons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=76">
+</head>
+<body class="lessons-page">
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Lessons</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <aside class="sidebar">
+        <section class="panel sidebar-panel">
+          <div class="panel-heading">
+            <h2>Topic Path</h2>
+            <p>Choose a lesson and study it in depth.</p>
+          </div>
+          <div id="lesson-list" class="lesson-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="panel lesson-header-panel">
+          <div class="lesson-header-layout">
+            <div>
+              <p class="eyebrow">Current Lesson</p>
+              <h2 id="lesson-title">Lesson</h2>
+              <p id="lesson-meta" class="lesson-meta"></p>
+            </div>
+            <div class="lesson-header-actions">
+              <a id="practice-link" class="primary-button nav-link" href="practice.html">Go To Practice</a>
+              <a class="ghost-button nav-link" href="projects.html">View Project</a>
+            </div>
+          </div>
+          <p id="lesson-description" class="lesson-description"></p>
+          <p id="lesson-summary" class="lesson-summary"></p>
+        </section>
+
+        <section class="panel summary-panel lesson-status-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Lesson Status</p>
+              <h3>Track your place</h3>
+            </div>
+            <span class="section-chip alt-chip">Track</span>
+          </div>
+          <div class="summary-grid two-col">
+            <article class="summary-card">
+              <p class="metric-label">Progress</p>
+              <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+              <p class="metric-value"><span id="progress-value">0%</span> complete</p>
+              <p id="progress-copy" class="metric-copy"></p>
+            </article>
+            <article class="summary-card">
+              <p class="metric-label">Unlocked Topics</p>
+              <p class="metric-value"><span id="unlocked-count">1</span> available</p>
+              <p id="unlock-copy" class="metric-copy"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="summary-grid three-col lesson-focus-grid">
+          <article class="summary-card lesson-focus-card">
+            <p class="metric-label">Read For</p>
+            <p id="lesson-study-focus" class="metric-value">Core idea</p>
+            <p id="lesson-study-focus-copy" class="metric-copy">This card will tell you what to hold onto while reading the lesson.</p>
+          </article>
+          <article class="summary-card lesson-focus-card">
+            <p class="metric-label">Watch For</p>
+            <p id="lesson-study-risk" class="metric-value">Common slip</p>
+            <p id="lesson-study-risk-copy" class="metric-copy">This card highlights the mistake that most often breaks the topic.</p>
+          </article>
+          <article class="summary-card lesson-focus-card">
+            <p class="metric-label">Carry Into Practice</p>
+            <p id="lesson-study-bridge" class="metric-value">Next move</p>
+            <p id="lesson-study-bridge-copy" class="metric-copy">This card frames exactly what the student should do next on the practice page.</p>
+          </article>
+        </section>
+
+        <section id="lesson-spotlight-panel" class="panel summary-panel lesson-spotlight-panel hidden">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Lesson Spotlight</p>
+              <h3>Think Like A Java Developer</h3>
+            </div>
+            <span class="section-chip">Deepen</span>
+          </div>
+          <div class="study-grid lesson-spotlight-grid">
+            <article class="lesson-subcard">
+              <p class="metric-label">Why This Matters</p>
+              <p id="lesson-why-now" class="metric-copy"></p>
+            </article>
+            <article class="lesson-subcard">
+              <p class="metric-label">Mental Model</p>
+              <p id="lesson-mental-model" class="metric-copy"></p>
+            </article>
+            <article class="lesson-subcard">
+              <p class="metric-label">Success Checks</p>
+              <ul id="lesson-success-checks" class="concept-list"></ul>
+            </article>
+            <article class="lesson-subcard">
+              <p class="metric-label">Common Mix-Ups</p>
+              <ul id="lesson-mix-ups" class="concept-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel summary-panel lesson-switcher-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Study Area</p>
+              <h3>Move through the lesson without the long scroll</h3>
+            </div>
+            <span class="section-chip">Study</span>
+          </div>
+          <div class="lesson-tab-list" role="tablist" aria-label="Lesson study sections">
+            <button class="lesson-tab-button active" type="button" role="tab" aria-selected="true" data-lesson-tab-target="overview">Overview</button>
+            <button class="lesson-tab-button" type="button" role="tab" aria-selected="false" data-lesson-tab-target="guided">Guided Lesson</button>
+            <button class="lesson-tab-button" type="button" role="tab" aria-selected="false" data-lesson-tab-target="code-cards">Code And Cards</button>
+            <button class="lesson-tab-button" type="button" role="tab" aria-selected="false" data-lesson-tab-target="next-step">Next Step</button>
+          </div>
+          <div class="lesson-tab-body">
+            <section class="lesson-tab-panel" data-lesson-tab-panel="overview">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Overview</p>
+                  <h3>What to hold onto</h3>
+                </div>
+                <span class="section-chip">Anchor</span>
+              </div>
+              <div class="lesson-main-grid">
+                <article class="lesson-subcard">
+                  <div class="section-head">
+                    <div>
+                      <p class="eyebrow">Lesson Goals</p>
+                      <h3>What You Should Understand</h3>
+                    </div>
+                  </div>
+                  <ul id="lesson-goals" class="concept-list"></ul>
+                </article>
+
+                <article class="lesson-subcard">
+                  <div class="section-head">
+                    <div>
+                      <p class="eyebrow">Main Ideas</p>
+                      <h3>Key Concepts</h3>
+                    </div>
+                  </div>
+                  <ul id="concept-list" class="concept-list"></ul>
+                </article>
+              </div>
+            </section>
+
+            <section class="lesson-tab-panel hidden" hidden data-lesson-tab-panel="guided">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Guided Lesson</p>
+                  <h3>Read Through The Topic</h3>
+                </div>
+                <span class="section-chip alt-chip">Learn</span>
+              </div>
+              <div id="lesson-article" class="lesson-article"></div>
+            </section>
+
+            <section class="lesson-tab-panel hidden" hidden data-lesson-tab-panel="code-cards">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Practice Prep</p>
+                  <h3>Explain and recall</h3>
+                </div>
+                <span class="section-chip">Review</span>
+              </div>
+              <div class="study-grid">
+                <article class="lesson-subcard">
+                  <div class="section-head">
+                    <div>
+                      <p class="eyebrow">Explain Code</p>
+                      <h3>Line by Line</h3>
+                    </div>
+                    <button id="toggle-lines" class="text-button" type="button">Show breakdown</button>
+                  </div>
+                  <pre class="code-sample"><code id="code-sample"></code></pre>
+                  <ol id="line-explanations" class="line-explanations hidden"></ol>
+                  <p id="lesson-recap" class="lesson-recap"></p>
+                </article>
+
+                <article class="lesson-subcard">
+                  <div class="section-head">
+                    <div>
+                      <p class="eyebrow">Cue Cards</p>
+                      <h3>Quick Recall</h3>
+                    </div>
+                    <span id="cue-card-counter" class="section-chip"></span>
+                  </div>
+                  <button id="cue-card" class="cue-card" type="button">
+                    <span class="cue-face cue-front">
+                      <span class="cue-label">Prompt</span>
+                      <span id="cue-card-front" class="cue-text"></span>
+                    </span>
+                    <span class="cue-face cue-back">
+                      <span class="cue-label">Answer</span>
+                      <span id="cue-card-back" class="cue-text"></span>
+                    </span>
+                  </button>
+                  <div class="stack-actions">
+                    <button id="prev-card" class="ghost-button" type="button">Previous</button>
+                    <button id="flip-card" class="primary-button" type="button">Flip</button>
+                    <button id="next-card" class="ghost-button" type="button">Next</button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="lesson-tab-panel hidden" hidden data-lesson-tab-panel="next-step">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Next Step</p>
+                  <h3>Turn Reading Into Practice</h3>
+                </div>
+                <div class="section-head-actions">
+                  <span class="section-chip alt-chip">Apply</span>
+                  <a id="practice-link-bottom" class="primary-button nav-link" href="practice.html">Start Practice</a>
+                </div>
+              </div>
+              <p class="support-text">This lesson is followed by 3 questions, output prediction, match-the-code, a broken snippet, and a tiny coding challenge.</p>
+            </section>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="lessons.js?v=8"></script>
+  <script src="lesson-content.js?v=12"></script>
+  <script src="common.js?v=18"></script>
+  <script src="lessons-page.js?v=24"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Journey Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=73">
+</head>
+<body class="dashboard-page">
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Java Journey</p>
+        <h1 class="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <nav class="topbar-nav app-nav">
+          <a class="ghost-button nav-link" href="dashboard.html">Home</a>
+          <a class="ghost-button nav-link" href="lessons.html">Lessons</a>
+          <a class="ghost-button nav-link" href="practice.html">Practice</a>
+          <a class="ghost-button nav-link" href="projects.html">Projects</a>
+          <a class="ghost-button nav-link" href="progress.html">Progress</a>
+          <a id="assessment-link" class="ghost-button nav-link" href="assessment.html">Assessment</a>
+        </nav>
+        <div class="topbar-account">
+          <div class="topbar-account-group">
+            <a id="user-greeting" class="topbar-account-name nav-link" href="profile.html"></a>
+            <button id="sign-out" type="button" class="topbar-account-link">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero compact-hero dashboard-hero" data-mobile-section="Focus">
+      <div class="hero-copy dashboard-hero-copy">
+        <p class="eyebrow">Daily Focus</p>
+        <h1>Keep your Java study session moving.</h1>
+        <p class="hero-text">Pick up your current topic, move into guided practice, and keep progress building from one clear home base.</p>
+        <div class="hero-actions">
+          <a id="continue-link" class="primary-button nav-link" href="lessons.html">Continue Lesson</a>
+          <a id="practice-link" class="ghost-button nav-link" href="practice.html">Open Practice</a>
+        </div>
+      </div>
+      <section class="hero-grid dashboard-metrics-grid">
+        <article class="metric-card dashboard-stat-card">
+          <p class="metric-label">Streak</p>
+          <p class="metric-value"><span id="streak-value">0</span> days</p>
+          <p id="streak-copy" class="metric-copy">Finish a lesson to start your streak.</p>
+        </article>
+        <article class="metric-card dashboard-stat-card">
+          <p class="metric-label">Topic Progress</p>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <p class="metric-value"><span id="progress-value">0%</span> complete</p>
+          <p id="progress-copy" class="metric-copy">Choose a lesson to begin.</p>
+        </article>
+        <article class="metric-card metric-card-highlight dashboard-stat-card">
+          <p class="metric-label">Current Focus</p>
+          <p id="hero-topic-title" class="metric-value">Variables</p>
+          <p id="hero-topic-copy" class="metric-copy">Start with your current lesson and build momentum from there.</p>
+        </article>
+      </section>
+    </section>
+
+    <section class="hub-grid dashboard-hub-grid" data-mobile-section="Routes">
+      <a id="hub-lessons" class="panel hub-card nav-link" href="lessons.html">
+        <p class="eyebrow">Lessons</p>
+        <h2>Study Concepts</h2>
+        <p class="support-text">Read short lessons, review common mistakes, and unlock harder topics gradually.</p>
+      </a>
+      <a id="hub-practice" class="panel hub-card nav-link" href="practice.html">
+        <p class="eyebrow">Practice</p>
+        <h2>Train With Code</h2>
+        <p class="support-text">Do quizzes, predict output, fix broken snippets, and solve tiny coding challenges.</p>
+      </a>
+      <a id="hub-projects" class="panel hub-card nav-link" href="projects.html">
+        <p class="eyebrow">Projects</p>
+        <h2>Build Something Small</h2>
+        <p class="support-text">Turn each topic into a beginner-friendly mini project with clear steps.</p>
+      </a>
+      <a id="hub-assessment" class="panel hub-card nav-link" href="assessment.html">
+        <p class="eyebrow">Final Assessment</p>
+        <h2>Final Mixed Test</h2>
+        <p class="support-text">Unlock a 30-question assessment when every lesson has been completed.</p>
+      </a>
+    </section>
+
+    <section class="dashboard-layout" data-mobile-section="Today">
+      <section class="panel dashboard-panel">
+        <div class="panel-heading">
+          <h2>Today</h2>
+          <p>Your daily learning loop.</p>
+        </div>
+        <div class="daily-steps">
+          <div class="daily-step"><span class="step-number">1</span><span>Do one 10-minute lesson</span></div>
+          <div class="daily-step"><span class="step-number">2</span><span>Answer 5 practice questions</span></div>
+          <div class="daily-step"><span class="step-number">3</span><span>Fix 1 broken Java snippet</span></div>
+        </div>
+        <button id="complete-day" class="primary-button">Log Daily Session</button>
+      </section>
+
+      <section class="panel dashboard-panel current-focus-panel">
+        <div class="panel-heading">
+          <h2>Current Topic</h2>
+          <p>Your clearest next move, based on the lesson path.</p>
+        </div>
+        <div class="focus-list">
+          <div class="focus-item">
+            <p class="mini-label">Now Studying</p>
+            <p id="current-topic-title">Variables</p>
+            <p id="current-topic-meta" class="support-text">Beginner / 10 min</p>
+          </div>
+          <div class="focus-item">
+            <p class="mini-label">Why It Matters</p>
+            <p id="current-topic-summary">Build confidence by locking in one concept at a time.</p>
+          </div>
+          <div class="focus-item">
+            <p class="mini-label">Next Unlock</p>
+            <p id="next-topic-title">Complete this topic to open the next step.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="summary-grid three-col dashboard-summary-band" data-mobile-section="Insights">
+      <article class="panel summary-card mobile-secondary-card">
+        <p class="metric-label">Recommended Flow</p>
+        <p class="metric-value">Lesson / Practice / Project</p>
+        <p class="metric-copy">Use the same sequence every day so each topic moves from explanation into application.</p>
+      </article>
+      <article class="panel summary-card">
+        <p class="metric-label">Next Action</p>
+        <p id="next-action" class="metric-value">Open your next lesson</p>
+        <p id="next-action-copy" class="metric-copy">We surface the best next step here so the app feels less scattered.</p>
+      </article>
+      <article class="panel summary-card">
+        <p class="metric-label">Mastery Snapshot</p>
+        <p id="mastery-title" class="metric-value">No practice data yet</p>
+        <p id="mastery-copy" class="metric-copy">Finish a practice session to start building topic mastery signals.</p>
+      </article>
+    </section>
+
+    <section class="panel dashboard-panel assessment-home-panel" data-mobile-section="Test">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Final Assessment</p>
+          <h2>End-Of-Path Test</h2>
+        </div>
+        <a id="assessment-home-link" class="primary-button nav-link" href="assessment.html">Open Assessment</a>
+      </div>
+      <div class="summary-grid two-col">
+        <article class="summary-card">
+          <p class="metric-label">Unlock Status</p>
+          <p id="assessment-home-status" class="metric-value">Locked</p>
+          <p id="assessment-home-copy" class="metric-copy">Complete every lesson to unlock the 30-question final assessment.</p>
+        </article>
+        <article class="summary-card">
+          <p class="metric-label">Assessment Format</p>
+          <p class="metric-value">30 mixed questions</p>
+          <p class="metric-copy">A combined assessment with multiple choice, fill-in-code, and match questions across the full Java path.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script src="lessons.js?v=8"></script>
+  <script src="common.js?v=18"></script>
+  <script src="dashboard.js?v=13"></script>
+</body>
+</html>

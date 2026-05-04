@@ -1,0 +1,16 @@
+{
+  "appId": "com.yourcompany.javajourney",
+  "appName": "Java Journey",
+  "webDir": ".",
+  "server": {
+    "url": "https://your-production-domain.com",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#edf2f8",
+      "showSpinner": false
+    }
+  }
+}
