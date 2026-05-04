@@ -1,0 +1,17 @@
+# Node modules
+node_modules/
+
+# Local SQLite data and logs
+/data/app.db
+/data/java-run-err.log
+/data/java-run-out.log
+
+# Local config
+config.js
+
+# Misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+.env
